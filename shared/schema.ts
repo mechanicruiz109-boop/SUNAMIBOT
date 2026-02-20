@@ -11,6 +11,8 @@ export const botSettings = pgTable("bot_settings", {
   maxDailyDrawdown: doublePrecision("max_daily_drawdown").notNull().default(0.15),
   commissionPct: doublePrecision("commission_pct").notNull().default(0.0004),
   isActive: boolean("is_active").notNull().default(false),
+  binanceApiKey: text("binance_api_key"),
+  binanceSecret: text("binance_secret"),
 });
 
 export const botState = pgTable("bot_state", {
@@ -20,6 +22,8 @@ export const botState = pgTable("bot_state", {
   dailyPnl: doublePrecision("daily_pnl").notNull().default(0.0),
   lossStreak: integer("loss_streak").notNull().default(0),
   canTrade: boolean("can_trade").notNull().default(true),
+  status: text("status").notNull().default("IDLE"), // IDLE, RUNNING, RECONNECTING, KILL_SWITCHED
+  winRate: doublePrecision("win_rate").notNull().default(0.0),
   updatedAt: timestamp("updated_at").defaultNow(),
 });
 
@@ -54,6 +58,7 @@ export const genes = pgTable("genes", {
   emaR: integer("ema_r").notNull().default(9),
   emaL: integer("ema_l").notNull().default(21),
   volM: doublePrecision("vol_m").notNull().default(1.5),
+  minWinProbability: doublePrecision("min_win_probability").notNull().default(0.75),
 });
 
 // Base Schemas

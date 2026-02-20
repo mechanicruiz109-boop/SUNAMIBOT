@@ -1,0 +1,12 @@
+[19/2 17:37] Ans: Instrucciones de Blindaje Técnico para Sunami Bot 1.1
+​"Agente, para asegurar que la lógica de trading sea infalible y la interfaz sea funcional, aplica estas reglas estrictas durante el desarrollo:
+​Arquitectura de Separación: Mantén la lógica de trading en un archivo engine.py (Python) y la interfaz en React. Usa FastAPI o Flask para comunicar el Backend con el Frontend mediante WebSockets, de modo que los datos de Binance/BingX se vean en la app sin retraso.
+​Persistencia de Datos: Usa una base de datos ligera como SQLite o guarda el estado en archivos .json para que, si la app se reinicia, no pierda el historial de asertividad ni la posición que está abierta en ese momento.
+​Gestión de Precisión (Regla de Oro): Implementa un módulo de validación que compare la señal del CerebroTecnico con el CerebroRL antes de enviar la orden a la API. Si la probabilidad de éxito es menor al 75%, el estado debe mostrar 'Esperando confirmación de alta probabilidad'.
+​Seguridad de API Keys: No permitas que las API Keys se escriban en el código. Crea un formulario en el Dashboard que las guarde como Variables de Entorno (Environment Variables) en Replit de forma automática.
+​Manejo de Errores (Retry Logic): Si hay un error de conexión con los servidores de Binance o BingX, implementa un reintento exponencial (1s, 2s, 4s...) y muestra un indicador visual de 'Reconectando' en el Dashboard para que yo sepa qué está pasando."
+​Lo que ganarás con esto:
+​Estabilidad: El bot no se "romperá" si se cae el internet un segundo.
+​Velocidad: Al usar WebSockets, verás el movimiento del precio en tu Android casi al mismo tiempo que en la app de Binance.
+​Fidelidad: Se respetará tu instrucción guardada de que el porcentaje de asertividad no debe descender, ya que el bot tendrá un filtro doble (Técnico + IA).
+[19/2 17:38] Ans: Importante: Integra una función de 'Kill Switch' en la interfaz. Si la asertividad cae por debajo del 70%, el botón de parada debe activarse automáticamente y enviarme una notificación al Dashboard."
