@@ -71,8 +71,8 @@ export function SettingsForm() {
   return (
     <Card className="h-full glass-panel">
       <CardHeader>
-        <CardTitle>Bot Configuration</CardTitle>
-        <CardDescription>Risk management and exchange connection.</CardDescription>
+        <CardTitle>Configuración del Bot</CardTitle>
+        <CardDescription>Gestión de riesgos y conexión con el exchange.</CardDescription>
       </CardHeader>
       <CardContent>
         <Form {...form}>
@@ -85,9 +85,9 @@ export function SettingsForm() {
                 render={({ field }) => (
                   <FormItem className="flex flex-row items-center justify-between rounded-lg border p-3 shadow-sm col-span-2">
                     <div className="space-y-0.5">
-                      <FormLabel className="text-base">Bot Status</FormLabel>
+                      <FormLabel className="text-base">Estado del Bot</FormLabel>
                       <FormDescription>
-                        {field.value ? "Bot is currently scanning and trading." : "Trading is paused."}
+                        {field.value ? "El bot está escaneando y operando actualmente." : "El trading está pausado."}
                       </FormDescription>
                     </div>
                     <FormControl>
@@ -105,16 +105,16 @@ export function SettingsForm() {
                 name="mode"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Environment</FormLabel>
+                    <FormLabel>Entorno</FormLabel>
                     <Select onValueChange={field.onChange} defaultValue={field.value} value={field.value || "TESTNET"}>
                       <FormControl>
                         <SelectTrigger>
-                          <SelectValue placeholder="Select mode" />
+                          <SelectValue placeholder="Seleccionar modo" />
                         </SelectTrigger>
                       </FormControl>
                       <SelectContent>
-                        <SelectItem value="TESTNET">Testnet</SelectItem>
-                        <SelectItem value="REAL">Live (Real Money)</SelectItem>
+                        <SelectItem value="TESTNET">Testnet (Prueba)</SelectItem>
+                        <SelectItem value="REAL">Live (Dinero Real)</SelectItem>
                       </SelectContent>
                     </Select>
                   </FormItem>
@@ -126,7 +126,7 @@ export function SettingsForm() {
                 name="symbol"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Trading Pair</FormLabel>
+                    <FormLabel>Par de Trading</FormLabel>
                     <FormControl>
                       <Input {...field} className="font-mono" />
                     </FormControl>
@@ -141,7 +141,7 @@ export function SettingsForm() {
                 name="initialCapital"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Initial Capital ($)</FormLabel>
+                    <FormLabel>Capital Inicial ($)</FormLabel>
                     <FormControl>
                       <Input type="number" step="0.01" {...field} className="font-mono" />
                     </FormControl>
@@ -153,7 +153,7 @@ export function SettingsForm() {
                 name="commissionPct"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Commission Rate</FormLabel>
+                    <FormLabel>Tasa de Comisión</FormLabel>
                     <FormControl>
                       <Input type="number" step="0.0001" {...field} className="font-mono" />
                     </FormControl>
@@ -168,7 +168,7 @@ export function SettingsForm() {
                 name="baseRisk"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Risk Per Trade</FormLabel>
+                    <FormLabel>Riesgo por Trade</FormLabel>
                     <FormControl>
                       <Input type="number" step="0.01" {...field} className="font-mono" />
                     </FormControl>
@@ -184,7 +184,7 @@ export function SettingsForm() {
                 name="maxDailyDrawdown"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Max Daily DD</FormLabel>
+                    <FormLabel>Max Drawdown Diario</FormLabel>
                     <FormControl>
                       <Input type="number" step="0.01" {...field} className="font-mono" />
                     </FormControl>
@@ -202,7 +202,7 @@ export function SettingsForm() {
               disabled={isUpdating}
             >
               {isUpdating ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Save className="mr-2 h-4 w-4" />}
-              Save Configuration
+              Guardar Configuración
             </Button>
           </form>
         </Form>

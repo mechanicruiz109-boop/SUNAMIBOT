@@ -17,15 +17,15 @@ export function PositionsTable() {
   const { data: positions, isLoading } = usePositions();
   const { mutate: closePosition, isPending } = useClosePosition();
 
-  if (isLoading) return <div className="h-48 flex items-center justify-center text-muted-foreground animate-pulse">Loading market data...</div>;
+  if (isLoading) return <div className="h-48 flex items-center justify-center text-muted-foreground animate-pulse">Cargando datos del mercado...</div>;
 
   const positionsList = Array.isArray(positions) ? positions : [];
 
   if (positionsList.length === 0) {
     return (
       <div className="h-48 flex flex-col items-center justify-center text-muted-foreground border border-dashed rounded-lg bg-card/50">
-        <div className="mb-2">No open positions</div>
-        <div className="text-xs opacity-50">Bot is scanning for entry signals...</div>
+        <div className="mb-2">No hay posiciones abiertas</div>
+        <div className="text-xs opacity-50">El bot está buscando señales de entrada...</div>
       </div>
     );
   }
@@ -35,13 +35,13 @@ export function PositionsTable() {
       <Table>
         <TableHeader>
           <TableRow className="hover:bg-transparent border-b-border">
-            <TableHead className="w-[100px]">Symbol</TableHead>
-            <TableHead>Side</TableHead>
-            <TableHead className="text-right">Qty</TableHead>
-            <TableHead className="text-right">Entry</TableHead>
+            <TableHead className="w-[100px]">Símbolo</TableHead>
+            <TableHead>Lado</TableHead>
+            <TableHead className="text-right">Cant</TableHead>
+            <TableHead className="text-right">Entrada</TableHead>
             <TableHead className="text-right">TP</TableHead>
             <TableHead className="text-right">SL</TableHead>
-            <TableHead className="text-right">Action</TableHead>
+            <TableHead className="text-right">Acción</TableHead>
           </TableRow>
         </TableHeader>
         <TableBody>
@@ -59,7 +59,7 @@ export function PositionsTable() {
                     }
                   >
                     {isLong ? <TrendingUp className="w-3 h-3 mr-1" /> : <TrendingDown className="w-3 h-3 mr-1" />}
-                    {pos.side}
+                    {isLong ? "COMPRA" : "VENTA"}
                   </Badge>
                 </TableCell>
                 <TableCell className="text-right font-mono-nums">{formatNumber(pos.qty)}</TableCell>

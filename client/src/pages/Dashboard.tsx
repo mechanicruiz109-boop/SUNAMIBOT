@@ -54,16 +54,16 @@ export default function Dashboard() {
           </div>
           <div>
             <h1 className="text-2xl font-bold tracking-tight glow-text">SUNAMI<span className="text-primary">BOT</span></h1>
-            <p className="text-xs text-muted-foreground font-mono">V.1.0.4-STABLE :: {set.symbol || 'BTCUSDT'}</p>
+            <p className="text-xs text-muted-foreground font-mono">V.1.0.4-ESTABLE :: {set.symbol || 'BTCUSDT'}</p>
           </div>
         </div>
 
         <div className="flex items-center gap-3">
           <Badge variant={set.mode === "REAL" ? "destructive" : "secondary"} className="text-xs px-3 py-1 font-mono tracking-wider">
-            {set.mode || "TESTNET"}
+            {set.mode === "REAL" ? "REAL" : "PRUEBA"}
           </Badge>
           <Badge variant={set.isActive ? "default" : "outline"} className={`text-xs px-3 py-1 font-mono tracking-wider ${set.isActive ? 'animate-pulse' : 'opacity-50'}`}>
-            {set.isActive ? "SYSTEM ONLINE" : "SYSTEM PAUSED"}
+            {set.isActive ? "SISTEMA ACTIVO" : "SISTEMA PAUSADO"}
           </Badge>
         </div>
       </header>
@@ -71,13 +71,13 @@ export default function Dashboard() {
       {/* Stats Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
         <MetricCard
-          title="Current Capital"
+          title="Capital Actual"
           value={formatCurrency(s.currentCapital || 0)}
           icon={<Wallet className="h-4 w-4" />}
-          subtext={`Peak: ${formatCurrency(s.peakCapital || 0)}`}
+          subtext={`Pico: ${formatCurrency(s.peakCapital || 0)}`}
         />
         <MetricCard
-          title="Daily PnL"
+          title="PnL Diario"
           value={formatCurrency(s.dailyPnl || 0)}
           valueClassName={isProfitable ? "text-success" : "text-destructive"}
           icon={<TrendingUp className="h-4 w-4" />}
@@ -85,18 +85,18 @@ export default function Dashboard() {
           trendValue={`${Math.abs(s.dailyPnl || 0).toFixed(2)}`}
         />
         <MetricCard
-          title="Loss Streak"
+          title="Racha de Pérdidas"
           value={s.lossStreak || 0}
           icon={<AlertTriangle className="h-4 w-4" />}
           valueClassName={(s.lossStreak || 0) > 3 ? "text-destructive" : "text-foreground"}
-          subtext="Consecutive losses"
+          subtext="Pérdidas consecutivas"
         />
         <MetricCard
-          title="Bot Health"
-          value={s.canTrade ? "OPTIMAL" : "HALTED"}
+          title="Salud del Bot"
+          value={s.canTrade ? "ÓPTIMO" : "DETENIDO"}
           valueClassName={s.canTrade ? "text-success text-lg" : "text-destructive text-lg"}
           icon={<Activity className="h-4 w-4" />}
-          subtext={s.canTrade ? "Trading Enabled" : "Risk Limit Hit"}
+          subtext={s.canTrade ? "Trading Habilitado" : "Límite de Riesgo"}
         />
       </div>
 
@@ -110,7 +110,7 @@ export default function Dashboard() {
           <div className="bg-card border border-border rounded-lg p-6 shadow-sm">
             <h3 className="text-lg font-semibold mb-6 flex items-center gap-2">
               <Zap className="h-4 w-4 text-primary" />
-              Equity Curve (24H)
+              Curva de Patrimonio (24H)
             </h3>
             <div className="h-[250px] w-full">
               <ResponsiveContainer width="100%" height="100%">
@@ -156,13 +156,13 @@ export default function Dashboard() {
 
           {/* Active Positions */}
           <div>
-            <h3 className="text-lg font-semibold mb-4">Active Positions</h3>
+            <h3 className="text-lg font-semibold mb-4">Posiciones Activas</h3>
             <PositionsTable />
           </div>
 
           {/* Trade History */}
           <div>
-            <h3 className="text-lg font-semibold mb-4">Trade History</h3>
+            <h3 className="text-lg font-semibold mb-4">Historial de Trades</h3>
             <HistoryTable />
           </div>
         </div>

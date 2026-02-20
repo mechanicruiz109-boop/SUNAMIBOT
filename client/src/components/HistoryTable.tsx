@@ -15,14 +15,14 @@ import type { TradeHistory } from "@shared/schema";
 export function HistoryTable() {
   const { data: history, isLoading } = useHistory();
 
-  if (isLoading) return <div className="h-48 flex items-center justify-center text-muted-foreground animate-pulse">Loading trade history...</div>;
+  if (isLoading) return <div className="h-48 flex items-center justify-center text-muted-foreground animate-pulse">Cargando historial de trades...</div>;
 
   const historyList = Array.isArray(history) ? history : [];
 
   if (historyList.length === 0) {
     return (
       <div className="h-48 flex items-center justify-center text-muted-foreground border border-dashed rounded-lg bg-card/50">
-        No trade history available
+        No hay historial de trades disponible
       </div>
     );
   }
@@ -32,14 +32,14 @@ export function HistoryTable() {
       <Table>
         <TableHeader className="sticky top-0 bg-card z-10">
           <TableRow className="hover:bg-transparent border-b-border">
-            <TableHead>Date</TableHead>
-            <TableHead>Symbol</TableHead>
-            <TableHead>Side</TableHead>
-            <TableHead className="text-right">Size</TableHead>
-            <TableHead className="text-right">Entry</TableHead>
-            <TableHead className="text-right">Exit</TableHead>
+            <TableHead>Fecha</TableHead>
+            <TableHead>Símbolo</TableHead>
+            <TableHead>Lado</TableHead>
+            <TableHead className="text-right">Tamaño</TableHead>
+            <TableHead className="text-right">Entrada</TableHead>
+            <TableHead className="text-right">Salida</TableHead>
             <TableHead className="text-right">PnL</TableHead>
-            <TableHead className="text-right">Status</TableHead>
+            <TableHead className="text-right">Estado</TableHead>
           </TableRow>
         </TableHeader>
         <TableBody>
@@ -48,10 +48,10 @@ export function HistoryTable() {
             return (
               <TableRow key={trade.id} className="hover:bg-muted/30 border-b-border/50">
                 <TableCell className="text-xs text-muted-foreground font-mono-nums">
-                  {trade.closedAt ? format(new Date(trade.closedAt), "MM/dd HH:mm") : "-"}
+                  {trade.closedAt ? format(new Date(trade.closedAt), "dd/MM HH:mm") : "-"}
                 </TableCell>
                 <TableCell className="font-medium">{trade.symbol}</TableCell>
-                <TableCell className="text-xs">{trade.side}</TableCell>
+                <TableCell className="text-xs">{trade.side === "BUY" ? "COMPRA" : "VENTA"}</TableCell>
                 <TableCell className="text-right font-mono-nums">{formatNumber(trade.qty)}</TableCell>
                 <TableCell className="text-right font-mono-nums text-xs text-muted-foreground">
                   {formatCurrency(trade.entryPrice)}

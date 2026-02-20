@@ -60,9 +60,9 @@ export function GenesForm() {
       <CardHeader>
         <CardTitle className="flex items-center gap-2">
           <BrainCircuit className="h-5 w-5 text-primary" />
-          Neural Parameters
+          Parámetros Neuronales
         </CardTitle>
-        <CardDescription>Genetic algorithm output parameters.</CardDescription>
+        <CardDescription>Parámetros de salida del algoritmo genético.</CardDescription>
       </CardHeader>
       <CardContent>
         <Form {...form}>
@@ -74,7 +74,7 @@ export function GenesForm() {
                 name="rsiP"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>RSI Period</FormLabel>
+                    <FormLabel>Periodo RSI</FormLabel>
                     <FormControl><Input type="number" {...field} className="font-mono" /></FormControl>
                   </FormItem>
                 )}
@@ -84,7 +84,7 @@ export function GenesForm() {
                 name="volM"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Vol Multiplier</FormLabel>
+                    <FormLabel>Multiplicador Vol</FormLabel>
                     <FormControl><Input type="number" step="0.1" {...field} className="font-mono" /></FormControl>
                   </FormItem>
                 )}
@@ -97,7 +97,7 @@ export function GenesForm() {
                 name="rsiSv"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Oversold (Buy)</FormLabel>
+                    <FormLabel>Sobreventa (Compra)</FormLabel>
                     <FormControl><Input type="number" {...field} className="font-mono text-success" /></FormControl>
                   </FormItem>
                 )}
@@ -107,7 +107,7 @@ export function GenesForm() {
                 name="rsiSc"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Overbought (Sell)</FormLabel>
+                    <FormLabel>Sobrecompra (Venta)</FormLabel>
                     <FormControl><Input type="number" {...field} className="font-mono text-destructive" /></FormControl>
                   </FormItem>
                 )}
@@ -120,7 +120,7 @@ export function GenesForm() {
                 name="emaR"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Fast EMA</FormLabel>
+                    <FormLabel>EMA Rápida</FormLabel>
                     <FormControl><Input type="number" {...field} className="font-mono" /></FormControl>
                   </FormItem>
                 )}
@@ -130,7 +130,7 @@ export function GenesForm() {
                 name="emaL"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Slow EMA</FormLabel>
+                    <FormLabel>EMA Lenta</FormLabel>
                     <FormControl><Input type="number" {...field} className="font-mono" /></FormControl>
                   </FormItem>
                 )}
@@ -138,7 +138,7 @@ export function GenesForm() {
             </div>
 
             <Button type="submit" variant="secondary" className="w-full mt-4" disabled={isPending}>
-              {isPending ? "Evolving..." : "Update Genetics"}
+              {isPending ? "Evolucionando..." : "Actualizar Genética"}
             </Button>
           </form>
         </Form>
