@@ -1,114 +1,112 @@
 import type { Express } from "express";
-import type { Server } from "http";
-import { storage } from "./storage";
-import { api } from "@shared/routes";
-import { z } from "zod";
+import { createServer, type Server } from "http";
+import { storage }                   from "./storage";
+import { startEngine, stopEngine, getEngineStatus } from "./engine";
 
-export async function registerRoutes(
-  httpServer: Server,
-  app: Express
-): Promise<Server> {
-  
-  app.get(api.settings.get.path, async (req, res) => {
-    const settings = await storage.getSettings();
-    if (!settings) return res.status(404).json({ message: "Settings not found" });
-    res.json(settings);
-  });
+export async function registerRoutes(app: Express): Promise<Server> {
+  const httpServer = createServer(app);
 
-  app.patch(api.settings.update.path, async (req, res) => {
+  // ── CONFIGURACIÓN ─────────────────────────────────────
+  app.get("/api/settings", async (_req, res) => {
     try {
-      const input = api.settings.update.input.parse(req.body);
-      const settings = await storage.updateSettings(input);
-      res.json(settings);
-    } catch (err) {
-      if (err instanceof z.ZodError) {
-        return res.status(400).json({ message: err.errors[0].message });
-      }
-      throw err;
+      res.json(await storage.getSettings() || {});
+    } catch {
+      res.status(500).json({ message: "Error loading settings" });
     }
   });
 
-  app.get(api.state.get.path, async (req, res) => {
-    const state = await storage.getState();
-    if (!state) return res.status(404).json({ message: "State not found" });
-    res.json(state);
-  });
-
-  app.patch(api.state.update.path, async (req, res) => {
+  app.patch("/api/settings", async (req, res) => {
     try {
-      const input = api.state.update.input.parse(req.body);
-      const state = await storage.updateState(input);
-      res.json(state);
-    } catch (err) {
-      if (err instanceof z.ZodError) {
-        return res.status(400).json({ message: err.errors[0].message });
-      }
-      throw err;
+      res.json(await storage.updateSettings(req.body));
+    } catch {
+      res.status(500).json({ message: "Error updating settings" });
     }
   });
 
-  app.get(api.genes.get.path, async (req, res) => {
-    const genes = await storage.getGenes();
-    if (!genes) return res.status(404).json({ message: "Genes not found" });
-    res.json(genes);
-  });
-
-  app.patch(api.genes.update.path, async (req, res) => {
+  // ── ESTADO ────────────────────────────────────────────
+  app.get("/api/state", async (_req, res) => {
     try {
-      const input = api.genes.update.input.parse(req.body);
-      const genesData = await storage.updateGenes(input);
-      res.json(genesData);
-    } catch (err) {
-      if (err instanceof z.ZodError) {
-        return res.status(400).json({ message: err.errors[0].message });
-      }
-      throw err;
+      res.json(await storage.getState() || {});
+    } catch {
+      res.status(500).json({ message: "Error loading state" });
     }
   });
 
-  app.get(api.positions.list.path, async (req, res) => {
-    const positions = await storage.getPositions();
-    res.json(positions);
-  });
-
-  app.post(api.positions.create.path, async (req, res) => {
+  app.patch("/api/state", async (req, res) => {
     try {
-      const input = api.positions.create.input.parse(req.body);
-      const pos = await storage.createPosition(input);
-      res.status(201).json(pos);
-    } catch (err) {
-      if (err instanceof z.ZodError) {
-        return res.status(400).json({ message: err.errors[0].message });
-      }
-      throw err;
+      res.json(await storage.updateState(req.body));
+    } catch {
+      res.status(500).json({ message: "Error updating state" });
     }
   });
 
-  app.delete(api.positions.delete.path, async (req, res) => {
-    await storage.deletePosition(Number(req.params.id));
-    res.status(204).end();
-  });
-
-  app.get(api.history.list.path, async (req, res) => {
-    const history = await storage.getHistory();
-    res.json(history);
-  });
-
-  app.post(api.history.create.path, async (req, res) => {
+  // ── HISTORIAL ─────────────────────────────────────────
+  app.get("/api/history", async (_req, res) => {
     try {
-      const input = api.history.create.input.parse(req.body);
-      const trade = await storage.createTrade(input);
-      res.status(201).json(trade);
-    } catch (err) {
-      if (err instanceof z.ZodError) {
-        return res.status(400).json({ message: err.errors[0].message });
-      }
-      throw err;
+      res.json(await storage.getHistory());
+    } catch {
+      res.status(500).json({ message: "Error loading history" });
     }
   });
 
-  // Seed initial data
+  // ── POSICIONES ────────────────────────────────────────
+  app.get("/api/positions", async (_req, res) => {
+    try {
+      res.json(await storage.getPositions());
+    } catch {
+      res.status(500).json({ message: "Error loading positions" });
+    }
+  });
+
+  // ── GENES ─────────────────────────────────────────────
+  app.get("/api/genes", async (_req, res) => {
+    try {
+      res.json(await storage.getGenes() || {});
+    } catch {
+      res.status(500).json({ message: "Error loading genes" });
+    }
+  });
+
+  app.patch("/api/genes", async (req, res) => {
+    try {
+      res.json(await storage.updateGenes(req.body));
+    } catch {
+      res.status(500).json({ message: "Error updating genes" });
+    }
+  });
+
+  // ── CONTROL DEL MOTOR ─────────────────────────────────
+  app.post("/api/engine/start", async (_req, res) => {
+    try {
+      startEngine();
+      res.json({ running: true, message: "Motor iniciado correctamente." });
+    } catch (e: any) {
+      res.status(500).json({ message: e.message });
+    }
+  });
+
+  app.post("/api/engine/stop", async (_req, res) => {
+    try {
+      stopEngine();
+      await storage.updateState({ canTrade: false, status: "IDLE" });
+      res.json({ running: false, message: "Motor detenido." });
+    } catch (e: any) {
+      res.status(500).json({ message: e.message });
+    }
+  });
+
+  app.get("/api/engine/status", (_req, res) => {
+    res.json({ running: getEngineStatus() });
+  });
+
+  // ── INICIALIZACIÓN BD ─────────────────────────────────
   await seedDatabase();
+
+  // ── ARRANQUE AUTOMÁTICO ───────────────────────────────
+  const settings = await storage.getSettings();
+  if (settings?.isActive) {
+    startEngine();
+  }
 
   return httpServer;
 }
@@ -117,39 +115,60 @@ async function seedDatabase() {
   const settings = await storage.getSettings();
   if (!settings) {
     await storage.updateSettings({
-      mode: "TESTNET",
-      symbol: "BTCUSDT",
-      initialCapital: 100.0,
-      baseRisk: 0.05,
-      maxDailyDrawdown: 0.15,
-      commissionPct: 0.0004,
-      isActive: false
-    });
-  }
-  
-  const state = await storage.getState();
-  if (!state) {
-    await storage.updateState({
-      currentCapital: 100.0,
-      peakCapital: 100.0,
-      dailyPnl: 0.0,
-      lossStreak: 0,
-      canTrade: true,
-      status: "IDLE",
-      winRate: 0.0
+      pair:         "BTCUSDT",
+      leverage:     10,
+      riskPerTrade: 1.5,
+      stopLoss:     2.0,
+      takeProfit:   4.0,
+      tradingMode:  "NEURAL",
+      isActive:     false,
     });
   }
 
-  const g = await storage.getGenes();
-  if (!g) {
+  const state = await storage.getState();
+  if (!state) {
+    await storage.updateState({
+      currentCapital:  100.0,
+      peakCapital:     100.0,
+      initialCapital:  100.0,
+      totalProfit:     0.0,
+      dailyPnl:        0.0,
+      currentRiskPct:  1.5,
+      lastRiskReason:  "Inicio",
+      lossStreak:      0,
+      winStreak:       0,
+      canTrade:        true,
+      status:          "IDLE",
+      winRate:         0.0,
+      totalTrades:     0,
+      totalWins:       0,
+      totalLosses:     0,
+      tradesToday:     0,
+      asertividad:     0.90,
+      intelligence:    1.0,
+      lastLatencyMs:   0.0,
+      avgLatencyMs:    0.0,
+      whaleDetected:   false,
+      whaleDirection:  "NONE",
+    });
+  }
+
+  const genesData = await storage.getGenes();
+  if (!genesData) {
     await storage.updateGenes({
-      rsiP: 14,
-      rsiSv: 30,
-      rsiSc: 70,
-      emaR: 9,
-      emaL: 21,
-      volM: 1.5,
-      minWinProbability: 0.75
+      rsiPeriod:     14,
+      rsiOverbought: 70,
+      rsiOversold:   30,
+      emaFastPeriod: 9,
+      emaSlowPeriod: 21,
+      macdFast:      12,
+      macdSlow:      26,
+      macdSignal:    9,
+      bbPeriod:      20,
+      bbStdDev:      2.0,
+      mutationRate:  0.1,
+      generation:    1,
+      fitnessScore:  0.0,
     });
   }
 }
